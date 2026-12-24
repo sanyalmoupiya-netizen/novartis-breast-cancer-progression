@@ -35,7 +35,7 @@ pip install -r requirements.txt
 
 Download the data through Kaggle after accepting the competition rules. Keep it outside Git history, for example under `data/raw/` (ignored by Git).
 
-Inspect the actual files and schema before running any model. The starter scripts intentionally do not guess the target columns.
+Inspect the actual files and schema before running any model. The starter scripts intentionally do not guess the target columns. Run the metadata-only audit with `python -m src.inspect_data --data-dir data`; it prints table shapes, columns, dtypes, and missingness, not patient-level rows.
 
 ## Planned workflow
 
@@ -47,7 +47,7 @@ Inspect the actual files and schema before running any model. The starter script
 6. Evaluate using the official weighted concordance metric and create a submission matching the sample submission exactly.
 7. Record each experiment, seed, validation split, features, and score.
 
-## Reproducibility
+## Tests\n\nRun the unit tests from the repository root with `pytest -q`. These tests cover metric direction, equal weighting across strata, and patient-ID uniqueness checks; they do not replace validation against the competition's official scoring implementation.\n\n## Reproducibility
 
 - Fix and record random seeds.
 - Keep validation predictions separate from training targets.

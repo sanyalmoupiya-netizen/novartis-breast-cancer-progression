@@ -1,0 +1,19 @@
+# Update these values only after inspecting the official competition data schema.
+seed: 42
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  output_dir: outputs
+
+# Intentionally null until verified from train/test/sample_submission.
+schema:
+  patient_id: null
+  event_indicator: null
+  time_to_event: null
+  study_type: null
+  prediction_column: null
+
+validation:
+  n_splits: 5
+  random_state: 42
